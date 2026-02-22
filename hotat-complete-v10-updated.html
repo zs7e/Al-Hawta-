@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الدليل السياحي الرسمي لمحافظة حوطة بني تميم - اكتشف المعالم التاريخية والسياحية والثقافية">
+    <meta name="theme-color" content="#c9a227">
+    <title>دليل حوطة بني تميم السياحي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 90px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .hero {
+            padding-top: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;;
+            background: #ffffff;
+            padding: 0.2rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            display: none;
+            border-top: 4px solid #c9a227;
+        }
+
+        .navbar.visible {
+            display: block;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 110px;
+            height: 110px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #c9a227;
+            border-bottom-color: #c9a227;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #c9a227;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b 0%, #475569 50%, #64748b 100%);
+            color: white;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            padding: 0 1.5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-logo {
+            max-width: 200px;
+            margin: 0 auto 2rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 2.5rem;
+            background: #c9a227;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #b8921f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1a1a2e;
+            position: relative;
+            padding-bottom: 1rem;
+            line-height: 1.4;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #c9a227;
+        }
+
+        /* Places Grid */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .place-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .place-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        /* Image Slider */
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+
+        .slider-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(15px);
+            opacity: 0.4;
+            transform: scale(1.1);
+        }
+
+        .slider-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 2;
+            transform: scale(1);
+        }
+
+        .slider-image.active {
+            opacity: 1;
+            animation: fadeInZoom 0.6s ease;
+        }
+
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .image-slider:hover .slider-image.active {
+            transform: scale(1.05);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            color: #c9a227;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: #ffffff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev {
+            right: 10px;
+        }
+
+        .slider-btn.next {
+            left: 10px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+        .slider-dot.active {
+            background: #ffffff;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .place-content {
+            padding: 1.5rem;
+        }
+
+        .place-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.8rem;
+        }
+
+        .place-description {
+            color: #6c757d;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .location-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: #c9a227;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        .location-link:hover {
+            color: #d4af37;
+            transform: translateX(-3px);
+        }
+
+        .location-link::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23c9a227' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+        }
+
+        /* History Section */
+        /* ===== Timeline — تصميم جديد ===== */
+        .history-map {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0;
+            background: none;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .history-path {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding-right: 0;
+        }
+
+        /* الخط العامودي أقصى اليمين */
+        .history-path::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            right: 31px;
+            width: 2px;
+            background: linear-gradient(180deg, transparent 0%, #c9a227 8%, #c9a227 92%, transparent 100%);
+        }
+
+        /* كل حقبة */
+        .history-era {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 0 0 0 0;
+            margin-bottom: 1px;
+        }
+
+        /* الأيقونة على الخط */
+        .era-marker {
+            position: absolute;
+            right: 0;
+            top: 18px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18), 0 0 0 3px rgba(201,162,39,0.3);
+            flex-shrink: 0;
+            background: #c9a227;
+            z-index: 2;
+        }
+
+        .era-marker img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        /* البطاقة الكاملة على اليسار */
+        .era-card {
+            margin-right: 82px;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            overflow: hidden;
+            width: 100%;
+            transition: box-shadow 0.25s, border-color 0.25s;
+            margin-bottom: 14px;
+        }
+
+        .era-card:hover {
+            box-shadow: 0 6px 24px rgba(201,162,39,0.14);
+            border-color: rgba(201,162,39,0.35);
+        }
+
+        .era-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.4rem;
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .era-card:hover .era-card-header {
+            background: linear-gradient(135deg, #c9a227 0%, #b8921f 100%);
+        }
+
+        .era-year-badge {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 25px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .era-header-title {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            flex: 1;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .era-chevron {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            transition: transform 0.25s;
+            flex-shrink: 0;
+        }
+
+        .era-card.open .era-chevron { transform: rotate(180deg); }
+
+        .era-card-body {
+            padding: 1.5rem 1.5rem;
+            border-top: 2px solid #f8f8f8;
+            display: none;
+            background: #fafafa;
+        }
+
+        .era-card.open .era-card-body { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .era-card.open .era-card-body {
+            animation: fadeIn 0.2s ease;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .detail-icon {
+            width: 36px; height: 36px;
+            background: #c9a227;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            overflow: hidden; padding: 0;
+        }
+
+        .detail-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+        .detail-year { color: #c9a227; font-size: 1.1rem; font-weight: 700; }
+
+        .detail-title {
+            color: #1a1a2e;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+        }
+
+        .detail-description {
+            color: #444;
+            line-height: 1.85;
+            font-size: 0.93rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0 0;
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            border-right: 3px solid #d4af37;
+        }
+
+        .detail-list li {
+            color: #555;
+            line-height: 1.75;
+            font-size: 0.88rem;
+            padding: 0.4rem 1.5rem 0.4rem 0;
+            position: relative;
+        }
+
+        .detail-list li::before {
+            content: '✦';
+            color: #d4af37;
+            font-size: 0.85rem;
+            position: absolute;
+            right: 0;
+            font-weight: normal;
+        }
+            font-size: 0.8rem;
+            position: absolute;
+            right: 0;
+            top: 0.22rem;
+        }
+
+        /* Culture Section */
+        /* Culture Section - New Design */
+        .culture-intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 5rem;
+            color: #2d2d2d;
+            font-size: 1.1rem;
+            line-height: 2.2;
+            background: linear-gradient(135deg, #fffbf0, #fff9e6);
+            padding: 2rem 2.8rem;
+            border-radius: 16px;
+            border-right: 4px solid #c9a227;
+            box-shadow: 0 3px 15px rgba(201, 162, 39, 0.08);
+            font-weight: 500;
+        }
+
+        .culture-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .culture-tab {
+            padding: 0.8rem 1.8rem;
+            border: 2px solid #e0e0e0;
+            background: #fff;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+
+        .culture-tab:hover {
+            border-color: #c9a227;
+            color: #c9a227;
+        }
+
+        .culture-tab.active {
+            background: linear-gradient(135deg, #c9a227, #d4af37);
+            border-color: #c9a227;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(201,162,39,0.35);
+        }
+
+        .culture-tab-content {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .culture-tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .culture-feature {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .culture-feature-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .culture-feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.7rem;
+        }
+
+        .culture-feature-desc {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .culture-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .culture-item-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+            border: 1.5px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .culture-item-card:hover {
+            border-color: #c9a227;
+            box-shadow: 0 6px 22px rgba(201,162,39,0.15);
+            transform: translateY(-4px);
+        }
+
+        .culture-item-wide {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 640px) {
+            .culture-item-wide { grid-column: span 1; }
+        }
+
+        .culture-item-emoji {
+            width: 100%;
+            height: 160px;
+            display: block;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+        
+        .culture-item-emoji-text {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .culture-item-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .culture-item-card p {
+            color: #666;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .culture-item-dates {
+            border-top: 3px solid #c9a227;
+        }
+
+        /* Dates Cards with Images */
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .date-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1.5px solid #f0e8cc;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 28px rgba(201,162,39,0.2);
+            border-color: #c9a227;
+        }
+
+        .date-card-full {
+            grid-column: span 2;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .date-card-full { grid-column: span 1; flex-direction: column; }
+        }
+
+        .date-img-wrap {
+            background: linear-gradient(135deg, #fffbef, #fdf6dc);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 170px;
+        }
+
+        .date-img-wrap img {
+            max-height: 130px;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .date-card:hover .date-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .date-icon-wrap {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #fffbef, #fdf6dc);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-body {
+            padding: 1.2rem 1.3rem 1.4rem;
+            flex: 1;
+        }
+
+        .date-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #c9a227, #d4af37);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+
+        .date-body p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Memories Section */
+        .memories-media-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .memories-media-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a227, #d4af37);
+            margin: 0.4rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Unified Memories Media Slider — clean rebuild */
+        .memories-media-wrap {
+            max-width: 900px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .mem-slider {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .mem-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mem-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .mem-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .mem-video-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mem-video-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,23,42,0.72);
+            cursor: pointer;
+            gap: 0.8rem;
+            transition: background 0.3s;
+            z-index: 5;
+        }
+
+        .mem-video-overlay:hover { background: rgba(15,23,42,0.45); }
+
+        .mem-play-btn {
+            width: 80px; height: 80px;
+            background: rgba(201,162,39,0.18);
+            border: 2.5px solid #c9a227;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .mem-video-overlay:hover .mem-play-btn {
+            background: rgba(201,162,39,0.38);
+            transform: scale(1.08);
+        }
+
+        .mem-video-label {
+            color: #c9a227;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .mem-video-sub {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .mem-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+        }
+
+        .mem-dot.active {
+            background: #c9a227;
+            transform: scale(1.3);
+            color: transparent;
+        }
+
+        /* Video Container old */
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Photo Gallery */
+        .memories-gallery {
+            margin-bottom: 3rem;
+        }
+
+        .gallery-title {
+            color: #c9a227;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Memory Cards v2 - Improved Design */
+        .memory-card-v2 {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card-v2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c9a227, #d4af37, #c9a227);
+        }
+
+        .memory-card-v2:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(201, 162, 39, 0.2);
+            border-color: #c9a227;
+        }
+
+        .memory-icon-v2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .memory-card-v2:hover .memory-icon-v2 {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .memory-title-v2 {
+            color: #1a1a2e;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .memory-description-v2 {
+            color: #6c757d;
+            line-height: 1.9;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .video-title {
+            color: #c9a227;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-link-wrapper {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 10px;
+            border: 2px dashed #c9a227;
+        }
+
+        .video-icon {
+            margin: 0 auto 1rem;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .video-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background: #c9a227;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+        }
+
+        .video-button:hover {
+            background: #b8921f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
+        }
+
+        .memories-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .memory-intro {
+            text-align: center;
+            padding: 2.5rem 1.5rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .memory-intro-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #c9a227;
+            margin-bottom: 0.8rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .memory-intro-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #c9a227, #d4af37);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .memory-intro-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .memory-intro p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #2c3e50;
+            text-align: justify;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .memory-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 3px solid #c9a227;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .memory-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .memory-title {
+            color: #1a1a2e;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .memory-description {
+            color: #6c757d;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .memory-quote {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-right: 4px solid #c9a227;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .memory-quote p {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+            line-height: 1.9;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1rem;
+            margin: -1rem auto 2.5rem;
+            max-width: 400px;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding-bottom: 4rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: #ffffff;
+            padding: 2.2rem 1.8rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            transition: all 0.3s;
+            border: 1.5px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c9a227, #d4af37);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(201,162,39,0.15);
+            border-color: #c9a227;
+        }
+
+        .contact-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-item-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #fffbef, #fdf3cc);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.3rem;
+            border: 2px solid rgba(201,162,39,0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-item-icon {
+            background: linear-gradient(135deg, #c9a227, #d4af37);
+        }
+
+        .contact-item:hover .contact-item-icon svg path,
+        .contact-item:hover .contact-item-icon svg circle,
+        .contact-item:hover .contact-item-icon svg rect,
+        .contact-item:hover .contact-item-icon svg polyline,
+        .contact-item:hover .contact-item-icon svg line {
+            stroke: #ffffff;
+        }
+
+        .contact-item-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-item-text {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .contact-item-text a {
+            color: #1a73e8;
+            text-decoration: underline;
+            transition: all 0.3s;
+        }
+        
+        .contact-item-text a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #c9a227;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #d4af37;
+        }
+
+        .footer-copyright {
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                flex-direction: column;
+                padding: 0.5rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                gap: 0;
+                z-index: 999;
+            }
+
+            .nav-links.show { display: flex; }
+            .nav-links li { width: 100%; }
+
+            .nav-links a {
+                display: block;
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid #f0f0f0;
+                font-size: 0.9rem;
+            }
+
+            .mobile-menu { display: flex; }
+
+            .history-path { padding-right: 0; }
+            .history-path::before { right: 21px; }
+            .history-era { padding-left: 0; }
+            .era-marker { position: absolute; right: 0; width: 44px; height: 44px; top: 14px; }
+            .era-card { margin-right: 58px; }
+            .era-card-header { padding: 0.65rem 0.9rem; gap: 0.6rem; }
+            .era-year-badge { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
+            .era-header-title { font-size: 0.82rem; }
+            .era-card-body { padding: 0.75rem 0.9rem; }
+            .detail-title { font-size: 0.88rem; }
+
+            .detail-title { font-size: 0.95rem; margin-bottom: 0.4rem; }
+            .detail-description { font-size: 0.82rem; line-height: 1.6; }
+            .detail-list li { font-size: 0.82rem; padding: 0.3rem 0 0.3rem 1.5rem; }
+            .detail-list li::before { font-size: 0.9rem; top: 0.25rem; }
+
+            .place-card { margin-bottom: 1rem; }
+            .place-title { font-size: 1rem; }
+            .place-description { font-size: 0.85rem; line-height: 1.6; }
+            .location-link { padding: 0.6rem 1.1rem; font-size: 0.85rem; }
+
+            .slider-btn { width: 32px; height: 32px; font-size: 0.9rem; }
+            .slider-dot { width: 7px; height: 7px; }
+
+            .section { padding: 2rem 1.2rem 1.5rem; }
+            .section-title { 
+                font-size: 1.65rem; 
+                margin-bottom: 1.8rem;
+                line-height: 1.5;
+            }
+
+            .places-grid, .culture-grid { grid-template-columns: 1fr; }
+
+            .culture-tabs { gap: 0.5rem; }
+            .culture-tab { 
+                padding: 0.6rem 1.2rem; 
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+            .culture-feature-title { font-size: 1.1rem; }
+            .culture-feature-desc { font-size: 0.85rem; }
+            .culture-items-grid { gap: 0.8rem; grid-template-columns: 1fr 1fr; }
+            .culture-item-card { padding: 0.9rem; }
+            .culture-item-card h4 { font-size: 0.9rem; }
+            .culture-item-card p { font-size: 0.78rem; }
+            .culture-item-emoji { font-size: 1.4rem; }
+            .culture-item-wide { grid-column: span 1; }
+
+            .dates-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+            .date-img-wrap { min-height: 110px; padding: 0.8rem; }
+            .date-img-wrap img { max-height: 80px; }
+            .date-body { padding: 0.8rem; }
+            .date-name { font-size: 0.9rem; }
+            .date-badge { font-size: 0.65rem; padding: 0.15rem 0.5rem; }
+            .date-body p { font-size: 0.75rem; }
+            .date-card-full { grid-column: span 2; flex-direction: row; }
+
+            .memory-card-v2 { padding: 1rem; }
+            .memory-title-v2 { font-size: 0.95rem; }
+            .memory-description-v2 { font-size: 0.82rem; }
+
+            .contact-info { gap: 0.9rem; grid-template-columns: 1fr 1fr; }
+            .contact-item { padding: 1.2rem 1rem; }
+            .contact-item-icon { width: 44px; height: 44px; margin-bottom: 0.8rem; }
+            .contact-item-title { font-size: 0.9rem; }
+            .contact-item-text { font-size: 0.8rem; }
+
+            .mem-slider { height: 280px; }
+            .memories-media-title { font-size: 1.1rem; }
+
+            .history-map { padding: 1.5rem 1rem; border-radius: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo-icon { width: 80px; height: 80px; }
+            .logo-text { font-size: 0.78rem; }
+            .hero-logo { max-width: 110px; }
+
+            .culture-items-grid { grid-template-columns: 1fr; }
+            .dates-grid { grid-template-columns: 1fr; }
+            .date-card-full { grid-column: span 1; flex-direction: column; }
+            .contact-info { grid-template-columns: 1fr; }
+
+            .section-title { 
+                font-size: 1.5rem;
+                line-height: 1.6;
+            }
+            .place-title { font-size: 0.95rem; }
+            .mem-slider { height: 220px; }
+
+            .era-marker { width: 36px; height: 36px; top: 12px; }
+            .era-card { margin-right: 50px; }
+            .history-path::before { right: 17px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="https://i.postimg.cc/rwmS1yzy/Picsart-26-02-15-19-31-17-205-edit-1102979478665180.jpg" alt="شعار حوطة بني تميم">
+                </div>
+                <span class="logo-text">حوطة بني تميم</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#places" class="active" onclick="showSection(event, 'places')">المعالم السياحية</a></li>
+                <li><a href="#history" onclick="showSection(event, 'history')">التاريخ</a></li>
+                <li><a href="#memories" onclick="showSection(event, 'memories')">الذكريات</a></li>
+                <li><a href="#culture" onclick="showSection(event, 'culture')">الثقافة</a></li>
+                <li><a href="#contact" onclick="showSection(event, 'contact')">تواصل معنا</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero page-section active">
+        <div class="hero-content">
+            <img src="https://i.postimg.cc/V6TkNN1v/Picsart-26-02-10-18-34-43-396.png" alt="شعار حوطة بني تميم" class="hero-logo">
+            <h1>دليل حوطة بني تميم السياحي</h1>
+            <p>اكتشف المعالم التاريخية والسياحية والثقافية في محافظة حوطة بني تميم، منطقة الرياض</p>
+            <a href="#places" class="cta-button" onclick="startExploring(event)">ابدأ الاستكشاف</a>
+        </div>
+    </section>
+
+    <!-- Places Section -->
+    <section id="places" class="section page-section">
+        <h2 class="section-title">المعالم السياحية</h2>
+        <p style="text-align: center; color: #333; font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.8; font-weight: 500;">اكتشف جمال حوطة بني تميم من خلال معالمها السياحية الفريدة، من الحدائق الخضراء إلى المواقع التاريخية العريقة</p>
+        <div class="places-grid">
+            <!-- Place 1: Park -->
+            <div class="place-card">
+                <div class="image-slider" id="slider-park">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/T3rfX9pd/IMG-20251024-222632.jpg');"></div>
+                    <img src="https://i.postimg.cc/T3rfX9pd/IMG-20251024-222632.jpg" class="slider-image active" data-slider="park">
+                    <img src="https://i.postimg.cc/JzbMWqGy/IMG-20251031-161644.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/CxySttMP/IMG-20251226-135456.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/y6bVhxMY/IMG-20260212-071003.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/2yMrC9Qm/IMG-20260212-072402.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/cCrdyGnS/IMG-20260212-072444.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/MTszFpXm/IMG-20260212-072534.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/Zqxb6cSM/IMG-20260212-072600-edit-940920217718979.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/MGm61DS0/IMG-20260212-072822.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/k5vJWcmT/IMG-20260212-073051.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/PJ9TdVWJ/IMG-20260212-074048-edit-940899150230550.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/N0cGynWN/IMG-20260212-074540-edit-992783836837528.jpg" class="slider-image" data-slider="park">
+                    <img src="https://i.postimg.cc/CxDLx06K/IMG-20260212-094918.jpg" class="slider-image" data-slider="park">
+                    <button class="slider-btn prev" onclick="changeSlide('park', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('park', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('park', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 6)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 7)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 8)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 9)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 10)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 11)"></button>
+                        <button class="slider-dot" onclick="showSlide('park', 12)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">حديقة المنتزه البري</h3>
+                    <p class="place-description">حديقة عامة واسعة تشرف عليها بلدية حوطة بني تميم، تتميز بمسطحات خضراء شاسعة وممرات للمشاة وألعاب للأطفال. تضم القرية التراثية وسوق طويق الشعبي، وتستضيف فعاليات ثقافية وترفيهية على مسرحها. تعد وجهة مثالية للعائلات والنزهات، وتوفر خدمات متكاملة تعزز جودة الحياة للسكان والزوار.</p>
+                    <a href="https://maps.app.goo.gl/nKzWrJ7226iL9SNw7" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Place 2: Reserve -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/85qTSnBR/IMG-20260210-190002-943.jpg');"></div>
+                    <img src="https://i.postimg.cc/85qTSnBR/IMG-20260210-190002-943.jpg" class="slider-image active" data-slider="reserve">
+                    <img src="https://i.postimg.cc/HxfTgP4M/IMG-20260210-190006-020.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/DZt7TYdJ/IMG-20260210-190012-906.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/zB9qrPSy/IMG-20260210-190015-290.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/cHVdS5MH/IMG-20260210-190021-805.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/TwZT6HqP/IMG-20260210-190144-383.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/mD0Ts6NZ/IMG-20260210-190302-284.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/G2ZbCSJL/IMG-20260210-191915-054.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/gJfGWBqp/IMG-20260210-191927-269.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/d1zJYSmq/IMG-20260210-191931-037.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/zB9qrPS5/IMG-20260210-191935-335.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/0QL9sHdP/IMG-20260210-192640-008.jpg" class="slider-image" data-slider="reserve">
+                    <img src="https://i.postimg.cc/26txKYDY/IMG-20260210-190152-426.jpg" class="slider-image" data-slider="reserve">
+                    <button class="slider-btn prev" onclick="changeSlide('reserve', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('reserve', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('reserve', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 6)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 7)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 8)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 9)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 10)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 11)"></button>
+                        <button class="slider-dot" onclick="showSlide('reserve', 12)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">محمية الشعبة الطبيعية</h3>
+                    <p class="place-description">محمية نباتية طبيعية أنشأتها وزارة البيئة والمياه والزراعة عام 2018م على مساحة تزيد عن مليوني متر مربع. تهدف للمحافظة على الأصول النباتية وإكثار البذور. تتميز بأشجارها الطبيعية المتنوعة (السمر، الطلح، السلم) وخصوبة تربتها بفضل مياه الأمطار والسيول الموسمية. المحمية مسيجة بالكامل وتعد متنزهاً طبيعياً للسكان والزوار.</p>
+                    <a href="https://maps.app.goo.gl/BjMEWpiKsQhaaR3d6" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Place 3: Castle -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/QdsxCwLj/IMG_20260210_190332_627.jpg');"></div>
+                    <img src="https://i.postimg.cc/QdsxCwLj/IMG_20260210_190332_627.jpg" class="slider-image active" data-slider="castle">
+                    <img src="https://i.postimg.cc/y8BYxtq1/IMG_20260210_190317_314.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/wjHTMZKT/IMG_20260210_190344_285.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/8zDPc985/IMG_20260210_190339_458.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/3x7JNVMy/IMG_20260210_190350_684.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/t4yCJw0R/IMG_20260210_190347_102.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/2Sm8yMpy/IMG_20260210_191247_599.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/YCkq0Zcj/IMG_20260210_190357_133.jpg" class="slider-image" data-slider="castle">
+                    <img src="https://i.postimg.cc/sgyDxqFv/IMG_20260210_191249_176.jpg" class="slider-image" data-slider="castle">
+                    <button class="slider-btn prev" onclick="changeSlide('castle', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('castle', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('castle', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 6)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 7)"></button>
+                        <button class="slider-dot" onclick="showSlide('castle', 8)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">قلعة الإمام تركي بن عبدالله</h3>
+                    <p class="place-description">قلعة أثرية تقع في مركز الحلوة، بُنيت عام 1236هـ/1820م. تبلغ مساحتها 18,400 متر مربع، وسُميت نسبة للإمام تركي بن عبدالله مؤسس الدولة السعودية الثانية الذي لجأ إليها بعد غزو الدرعية. بُنيت من الطين والحجر على الطراز النجدي، وتشبه حصن المصمك لكنها أكبر حجماً. تضم مسجد القلعة التاريخي (1250هـ) الذي يُصلى فيه حتى اليوم.</p>
+                    <a href="https://maps.app.goo.gl/sUgiCt49PKpLxTnP7" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Place 4: Market -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/T1rWbbtb/IMG-20260210-192130-099.jpg');"></div>
+                    <img src="https://i.postimg.cc/T1rWbbtb/IMG-20260210-192130-099.jpg" class="slider-image active" data-slider="market">
+                    <img src="https://i.postimg.cc/D0qbGGx4/IMG-20260210-192136-804.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/tJhV66BR/IMG-20260210-192140-679.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/y69R2qsf/IMG-20260210-192150-055.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/C5jf88cx/IMG-20260210-192153-004.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/J0bBXXpR/IMG-20260210-192326-060.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/3rpGzMYS/IMG-20260212-071050-edit-941272283738376.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/0jpJSSVb/IMG-20260212-080723-edit-1006907161642922.jpg" class="slider-image" data-slider="market">
+                    <img src="https://i.postimg.cc/1tyxPhLQ/IMG-20260212-080733-edit-1006918469650574.jpg" class="slider-image" data-slider="market">
+                    <button class="slider-btn prev" onclick="changeSlide('market', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('market', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('market', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 6)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 7)"></button>
+                        <button class="slider-dot" onclick="showSlide('market', 8)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">سوق طويق الشعبي</h3>
+                    <p class="place-description">سوق تراثي شعبي يقع في حديقة المنتزه البري. تم تدشينه من قبل أمين منطقة الرياض، واختار أهالي المحافظة اسمه عبر استفتاء شعبي. يضم محلات تبيع المنتجات المحلية والحرف التقليدية والتمور والعسل والمصالح، ويعد وجهة مميزة للزوار من المحافظات المجاورة.</p>
+                    <a href="https://maps.app.goo.gl/63B7Gb7dMrcGeGCp8" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Place 5: Farm -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/jj1bHk1Z/IMG-20260210-192723-381.jpg');"></div>
+                    <img src="https://i.postimg.cc/jj1bHk1Z/IMG-20260210-192723-381.jpg" class="slider-image active" data-slider="farm">
+                    <img src="https://i.postimg.cc/k5HmQhHs/IMG-20260210-192750-214.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/DzNTrYNC/IMG-20260210-192759-200.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/CK2gG62s/IMG-20260210-192802-447.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/Pq7jWF7b/IMG-20260210-192806-727.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/s2LrY0LQ/IMG-20260210-192810-901.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/bv5hxF5n/IMG-20260210-192827-399.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/9fkhdNk7/IMG-20260210-192832-806.jpg" class="slider-image" data-slider="farm">
+                    <img src="https://i.postimg.cc/QMz3QnzB/IMG-20260210-193512-603.jpg" class="slider-image" data-slider="farm">
+                    <button class="slider-btn prev" onclick="changeSlide('farm', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('farm', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('farm', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 6)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 7)"></button>
+                        <button class="slider-dot" onclick="showSlide('farm', 8)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">مزرعة الأحمدية</h3>
+                    <p class="place-description">مزرعة سياحية حديثة في حوطة بني تميم ذات أجواء طبيعية خيالية تستحق الزيارة. تتميز بزراعة النخيل والمساحات الخضراء الواسعة. الدخول للمزرعة مجاني، مع ملاحظة أنه ممنوع إحضار الأكل والشرب من الخارج. المكان أنيق ومرتب ويوفر تجربة فريدة للزوار وسط الطبيعة، ويُعتبر من الوجهات المميزة في موسم الشتاء.</p>
+                    <a href="https://maps.app.goo.gl/S2wquBQ5bztyim8WA" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Place 6: Stadium -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/2yBg7kW6/IMG-20260210-194505-475.jpg');"></div>
+                    <img src="https://i.postimg.cc/2yBg7kW6/IMG-20260210-194505-475.jpg" class="slider-image active" data-slider="stadium">
+                    <img src="https://i.postimg.cc/4yhjQfcy/IMG-20260210-194512-005.jpg" class="slider-image" data-slider="stadium">
+                    <img src="https://i.postimg.cc/rst7NV4w/IMG-20260210-194514-212.jpg" class="slider-image" data-slider="stadium">
+                    <button class="slider-btn prev" onclick="changeSlide('stadium', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('stadium', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('stadium', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('stadium', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('stadium', 2)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">نادي الأنوار الرياضي</h3>
+                    <p class="place-description">نادي رياضي حقق إنجازاً تاريخياً في أبريل 2025 بالصعود لدوري الدرجة الأولى (يلو) لأول مرة في تاريخه. يقع في حي السلامية، ويضم ملعباً رئيسياً يتسع لـ8,000 مشجع، ومسبحاً أولمبياً مغلقاً، وصالة رياضية متعددة الأغراض. المنشأة بُنيت على مساحة 58,800م² بتكلفة 60 مليون ريال. يقوده حالياً المدرب سلطان الخميس.</p>
+                    <a href="https://maps.app.goo.gl/WjyRSdiigMXd76c46" target="_blank" class="location-link">عرض الموقع على الخريطة</a>
+                </div>
+            </div>
+
+            <!-- Museums Section -->
+            <div class="place-card">
+                <div class="image-slider">
+                    <div class="slider-bg" style="background-image: url('https://i.postimg.cc/pLQjvNgS/Screenshot-20260215-231937-com-google-android-apps-maps-Maps-Activity.jpg');"></div>
+                    <img src="https://i.postimg.cc/pLQjvNgS/Screenshot-20260215-231937-com-google-android-apps-maps-Maps-Activity.jpg" class="slider-image active" data-slider="museum">
+                    <img src="https://i.postimg.cc/525zJchJ/Screenshot-20260215-232006-com-google-android-apps-maps-Maps-Activity.jpg" class="slider-image" data-slider="museum">
+                    <img src="https://i.postimg.cc/RCX6XQwj/Screenshot-20260215-232035-com-google-android-apps-maps-Maps-Activity-edit-1100446351554375.jpg" class="slider-image" data-slider="museum">
+                    <img src="https://i.postimg.cc/vZ7nyRpt/Screenshot-20260215-232043-com-google-android-apps-maps-Maps-Activity.jpg" class="slider-image" data-slider="museum">
+                    <img src="https://i.postimg.cc/mg394x03/Screenshot-20260215-232111-com-google-android-apps-maps-Maps-Activity-edit-1099414166642165.jpg" class="slider-image" data-slider="museum">
+                    <img src="https://i.postimg.cc/QdZ7vNn6/Screenshot-20260215-232158-com-google-android-apps-maps-Maps-Activity-edit-1099400321692170.jpg" class="slider-image" data-slider="museum">
+                    <img src="https://i.postimg.cc/CxC80yW4/Screenshot-20260215-232206-com-google-android-apps-maps-Maps-Activity-edit-1099382834563739.jpg" class="slider-image" data-slider="museum">
+                    <button class="slider-btn prev" onclick="changeSlide('museum', -1)">❮</button>
+                    <button class="slider-btn next" onclick="changeSlide('museum', 1)">❯</button>
+                    <div class="slider-dots">
+                        <button class="slider-dot active" onclick="showSlide('museum', 0)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 1)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 2)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 3)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 4)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 5)"></button>
+                        <button class="slider-dot" onclick="showSlide('museum', 6)"></button>
+                    </div>
+                </div>
+                <div class="place-content">
+                    <h3 class="place-title">المتاحف الأثرية</h3>
+                    <p class="place-description"><strong>متحف الحلة التاريخي:</strong> يحتضن تراث المنطقة بمقتنيات أثرية نادرة تروي تاريخ حوطة بني تميم عبر العصور. يضم مجموعة من القطع الأثرية والأدوات التقليدية التي استخدمها الأجداد في حياتهم اليومية.<br><br><strong>متحف عبدالرحمن القنور التراثي:</strong> متحف خاص يعرض التراث النجدي الأصيل من خلال مقتنيات تاريخية وأدوات تقليدية ومخطوطات قديمة، يجسد الحياة الاجتماعية والثقافية للمنطقة في الماضي.</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://maps.app.goo.gl/C4w5uXhxNasbwRx19" target="_blank" class="location-link">متحف الحلة التاريخي</a>
+                        <a href="https://maps.app.goo.gl/Yi7oxUoYLb6cH3eD6" target="_blank" class="location-link">متحف عبدالرحمن القنور</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section page-section">
+        <h2 class="section-title">رحلة عبر الزمن</h2>
+        <p style="text-align: center; color: #333; font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.8; font-weight: 500;">تاريخ عريق يمتد لآلاف السنين، من الجذور الأولى في العصر الجاهلي إلى النهضة الحديثة في عهد المملكة العربية السعودية</p>
+        <div class="history-map">
+            <div class="history-path">
+
+                <div class="history-era">
+                    <div class="era-marker"><img src="https://i.postimg.cc/xT8HHZbK/Segment-20260214-135244289.png" alt=""></div>
+                    <div class="era-card open" onclick="toggleEra(this)">
+                        <div class="era-card-header">
+                            <span class="era-year-badge">ما قبل الإسلام</span>
+                            <span class="era-header-title">الجذور الأولى</span>
+                            <span class="era-chevron">▼</span>
+                        </div>
+                        <div class="era-card-body">
+                            <h3 class="detail-title">العصر الجاهلي وبدايات الحوطة</h3>
+                            <p class="detail-description">قديمة السكنى والتعمير، كانت تُعرف باسم "المجازة" نسبة إلى التقاء الأودية فيها، وهي جزء من إقليم اليمامة التاريخي.</p>
+                            <ul class="detail-list">
+                                <li>أسماؤها القديمة: المجازة، الفرع، البريك، حوطة الجنوب</li>
+                                <li>دخلت في الإسلام في عهد النبي ﷺ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-era">
+                    <div class="era-marker"><img src="https://i.postimg.cc/SQ6qdQC6/Segment-20260214-135950269.png" alt=""></div>
+                    <div class="era-card" onclick="toggleEra(this)">
+                        <div class="era-card-header">
+                            <span class="era-year-badge">القرن 8 هـ</span>
+                            <span class="era-header-title">التأسيس</span>
+                            <span class="era-chevron">▼</span>
+                        </div>
+                        <div class="era-card-body">
+                            <h3 class="detail-title">تسمية حوطة بني تميم</h3>
+                            <p class="detail-description">سُميت نسبة لقبيلة بني تميم والسور (الحوطة) المحيط بها. اشتهرت بزراعة النخيل وأجود أنواع التمور.</p>
+                            <ul class="detail-list">
+                                <li>تحيط بها الجبال من جميع الجهات — منافذ: الصوط، نعام، برك</li>
+                                <li>تربة خصبة غنية بالمواد العضوية المناسبة للزراعة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-era">
+                    <div class="era-marker"><img src="https://i.postimg.cc/zBMLkzhL/Segment-20260214-140831843.png" alt=""></div>
+                    <div class="era-card" onclick="toggleEra(this)">
+                        <div class="era-card-header">
+                            <span class="era-year-badge">القرن 12 هـ</span>
+                            <span class="era-header-title">الصمود والشجاعة</span>
+                            <span class="era-chevron">▼</span>
+                        </div>
+                        <div class="era-card-body">
+                            <h3 class="detail-title">معركة الأتراك وقلعة الحلوة</h3>
+                            <p class="detail-description">وقف أهل الحوطة بشجاعة ضد السرية العثمانية بقيادة أمير الحلوة محمد بن خريف. بُنيت قلعة الحلوة عام 1236هـ على 18,400م².</p>
+                            <ul class="detail-list">
+                                <li>انتصر أهل الحوطة بعد معركة دامية</li>
+                                <li>مسجد داخل القلعة بُني 1250هـ ولا تزال الصلاة فيه</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-era">
+                    <div class="era-marker"><img src="https://i.postimg.cc/yNDS5pHB/Segment-20260214-141332602.png" alt=""></div>
+                    <div class="era-card" onclick="toggleEra(this)">
+                        <div class="era-card-header">
+                            <span class="era-year-badge">1351 هـ</span>
+                            <span class="era-header-title">التوحيد</span>
+                            <span class="era-chevron">▼</span>
+                        </div>
+                        <div class="era-card-body">
+                            <h3 class="detail-title">الوقفة المشهودة مع الملك المؤسس</h3>
+                            <p class="detail-description">كانوا وجهته الأولى بعد فتح الرياض، أمدّوه بالمال والسلاح والجنود. موثق في المتحف الوطني السعودي.</p>
+                            <ul class="detail-list">
+                                <li>دعم مادي وعسكري كامل للملك المؤسس</li>
+                                <li>حظيت المحافظة بتقدير الملك عبدالعزيز لولاء أهلها</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-era">
+                    <div class="era-marker"><img src="https://i.postimg.cc/rFpyQ0cW/Segment-20260214-141702861.png" alt=""></div>
+                    <div class="era-card" onclick="toggleEra(this)">
+                        <div class="era-card-header">
+                            <span class="era-year-badge">العصر الحديث</span>
+                            <span class="era-header-title">النهضة</span>
+                            <span class="era-chevron">▼</span>
+                        </div>
+                        <div class="era-card-body">
+                            <h3 class="detail-title">رؤية 2030 والنهضة التنموية</h3>
+                            <p class="detail-description">مشاريع بـ10 ملايين ريال: ممرات المشاة، توسعة الطرق 22كم بـ28 مليون، تأهيل الحدائق، ترميم قلعة الحلوة.</p>
+                            <ul class="detail-list">
+                                <li>افتتاح مركز غسيل الكلى، طب الأسنان، بنك الدم</li>
+                                <li>إنشاء ساحة المعارض ودعم القطاع الزراعي</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories" class="section page-section">
+        <h2 class="section-title">ذكريات حوطة بني تميم</h2>
+        
+        <!-- Video Container -->
+        <!-- Unified Media Slider: Video + Photos -->
+        <div class="memories-media-wrap">
+            <h3 class="memories-media-title">من ذاكرة الزمن الجميل</h3>
+            <div class="mem-slider" id="mem-slider">
+                <!-- الشرائح -->
+                <div class="mem-slide active" id="mem-slide-0">
+                    <div class="mem-video-wrap">
+                        <video id="main-video" controls preload="metadata"
+                            style="width:100%;height:100%;object-fit:contain;background:#0f172a;">
+                            <source src="https://files.catbox.moe/qr6ikd.mp4" type="video/mp4">
+                        </video>
+                        <div class="mem-video-overlay" id="video-overlay" onclick="activateVideo()">
+                            <div class="mem-play-btn">
+                                <svg width="36" height="36" viewBox="0 0 24 24"><polygon points="8,5 8,19 19,12" fill="#c9a227"/></svg>
+                            </div>
+                            <p class="mem-video-label">من ذاكرة الزمن الجميل</p>
+                            <p class="mem-video-sub">اضغط لتشغيل الفيديو</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mem-slide" id="mem-slide-1">
+                    <img src="https://i.postimg.cc/WbhzsW3x/20260214-164534-edit-1045620958994716.jpg" alt="ذكريات">
+                </div>
+                <div class="mem-slide" id="mem-slide-2">
+                    <img src="https://i.postimg.cc/vHcTGqTR/20260214-164536-edit-1045495318958514.jpg" alt="ذكريات">
+                </div>
+                <div class="mem-slide" id="mem-slide-3">
+                    <img src="https://i.postimg.cc/jdL2Rg5G/20260214-164538-edit-1045468306816181.jpg" alt="ذكريات">
+                </div>
+                <div class="mem-slide" id="mem-slide-4">
+                    <img src="https://i.postimg.cc/PrPJd3xg/20260214-164540-edit-1045445822129783.jpg" alt="ذكريات">
+                </div>
+                <!-- أزرار -->
+                <button class="slider-btn prev" onclick="changeMemSlide(-1)">❮</button>
+                <button class="slider-btn next" onclick="changeMemSlide(1)">❯</button>
+                <div class="slider-dots">
+                    <button class="mem-dot active" onclick="showMemSlide(0)">🎬</button>
+                    <button class="mem-dot" onclick="showMemSlide(1)"></button>
+                    <button class="mem-dot" onclick="showMemSlide(2)"></button>
+                    <button class="mem-dot" onclick="showMemSlide(3)"></button>
+                    <button class="mem-dot" onclick="showMemSlide(4)"></button>
+                </div>
+            </div>
+        </div>
+
+
+            <div class="memory-intro">
+                <h3 class="memory-intro-title">من صفحات الماضي</h3>
+                <p class="memory-intro-text">تحمل حوطة بني تميم بين طياتها إرثاً حضارياً عريقاً، تجلّت فيه ملامح هوية راسخة وعراقة أصيلة. هذه لمحات من ذاكرة المحافظة التي تروي قصة أجداد كرام.</p>
+            </div>
+
+            <div class="memories-grid">
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 2V8H20" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 13H8" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 17H8" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">الأسماء القديمة</h3>
+                    <p class="memory-description-v2">عُرفت المحافظة تاريخياً بعدة أسماء: <strong>المجازة</strong> (نسبة لالتقاء الأودية)، <strong>الفرع</strong>، <strong>بريك</strong>، <strong>حوطة الجنوب</strong>، قبل أن تستقر على اسمها الحالي.</p>
+                </div>
+
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 21H21" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 21V7L12 3L19 7V21" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 21V12H15V21" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">القصور والقلاع</h3>
+                    <p class="memory-description-v2">تزخر المحافظة بالمعالم الأثرية من قصور وقلاع طينية بُنيت بتقنيات معمارية تقليدية، شاهدة على حضارات سادت المنطقة في قرون خلت.</p>
+                </div>
+
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8 2 4 4 4 8C4 12 8 14 12 14C16 14 20 12 20 8C20 4 16 2 12 2Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 14V22" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">الحياة الزراعية</h3>
+                    <p class="memory-description-v2">اشتهرت الحوطة منذ القدم بأراضيها الخصبة وجودة إنتاجها الزراعي، خاصة النخيل والتمور الفاخرة التي كانت تُصدّر للمناطق المجاورة.</p>
+                </div>
+
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">الشخصيات التاريخية</h3>
+                    <p class="memory-description-v2">أنجبت الحوطة العديد من العلماء والشعراء والقادة الذين تركوا بصمة في التاريخ، ومنهم شعراء خلدوا المعارك والملاحم الوطنية في قصائدهم.</p>
+                </div>
+
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 8C12 8 8 10.5 8 14C8 16 9.5 17 12 17C14.5 17 16 16 16 14C16 10.5 12 8 12 8Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">البيئة الطبيعية</h3>
+                    <p class="memory-description-v2">الأودية والشعاب المحيطة بالمحافظة كانت موطناً للحياة الفطرية من غزلان ووعول وأرانب، وأشجار السمر والطلح والسلم واللصف.</p>
+                </div>
+
+                <div class="memory-card-v2">
+                    <div class="memory-icon-v2">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 8C21 6.9 20.1 6 19 6H17C16.45 6 16 5.55 16 5V4C16 2.9 15.1 2 14 2H10C8.9 2 8 2.9 8 4V5C8 5.55 7.55 6 7 6H5C3.9 6 3 6.9 3 8V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V8Z" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="memory-title-v2">الحياة الاجتماعية</h3>
+                    <p class="memory-description-v2">المجالس والديوانيات كانت نواة الحياة الاجتماعية، حيث يجتمع الأهالي لتبادل الأخبار والشعر والقصص، في أجواء من الكرم والضيافة الأصيلة.</p>
+                </div>
+            </div>
+
+            <div class="memory-quote">
+                <p>"في زمن التطور والحداثة، تبقى حوطة بني تميم شاهداً حياً على أن الجذور العميقة هي أساس النمو الحقيقي، وأن الهوية الأصيلة هي أقوى أسلحة مواجهة تحديات المستقبل"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section id="culture" class="section page-section">
+        <h2 class="section-title">الثقافة والتراث</h2>
+
+        <!-- Culture Intro -->
+        <div class="culture-intro">
+            <h3 style="font-size: 1.4rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.8rem; line-height: 1.5; text-align: center;">موطن التراث النجدي الأصيل</h3>
+            <p style="font-size: 1rem; line-height: 1.9; color: #444; margin: 0; margin-bottom: 1.5rem; text-align: center;">حيث تمتزج الفنون الشعبية والحرف اليدوية والعادات الاجتماعية في نسيج ثقافي متكامل يعكس هوية القبائل والأجداد</p>
+        </div>
+
+        <!-- Tab System -->
+        <div class="culture-tabs">
+            <button class="culture-tab active" onclick="showCultureTab('food')">🍽️ الأكل الشعبي</button>
+            <button class="culture-tab" onclick="showCultureTab('social')">🏡 العادات والتقاليد</button>
+            <button class="culture-tab" onclick="showCultureTab('dates')">🌴 التمور</button>
+        </div>
+
+        <!-- Food Tab -->
+        <div class="culture-tab-content active" id="tab-food">
+            <div class="culture-feature">
+                <div class="culture-feature-icon">🍽️</div>
+                <h3 class="culture-feature-title">المطبخ النجدي في حوطة بني تميم</h3>
+                <p class="culture-feature-desc">يتميز المطبخ النجدي في حوطة بني تميم بأصالته وعمقه التاريخي، حيث تتوارث الأسر وصفاتها عبر الأجيال. تعتمد هذه الأكلات على منتجات المنطقة المحلية من لحوم وتمور وحبوب.</p>
+            </div>
+            <div class="culture-items-grid">
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/c6y7mJB8/Segment-20260215-194746194.png" alt="الكبسة" class="culture-item-emoji">
+                    <h4>الكبسة</h4>
+                    <p>طبق الأرز الملكي المطبوخ مع اللحم والبهارات النجدية، يُقدّم في المناسبات والأعياد</p>
+                </div>
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/3JtmN9s5/Segment-20260215-195201533.png" alt="المرقوق" class="culture-item-emoji">
+                    <h4>المرقوق</h4>
+                    <p>مرق لحم مع رقائق العجين والخضار، من أشهر أكلات الشتاء في منطقة نجد</p>
+                </div>
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/sxQdWTTB/Segment-20260215-195516679.png" alt="الجريش" class="culture-item-emoji">
+                    <h4>الجريش</h4>
+                    <p>القمح المجروش المطبوخ باللحم، وجبة تقليدية ترمز لكرم الضيافة النجدية</p>
+                </div>
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/xTBHLq1k/Segment-20260215-200406666.png" alt="المطازيز" class="culture-item-emoji">
+                    <h4>المطازيز</h4>
+                    <p>عجين مطبوخ مع مرق اللحم والخضار، اسمه مشتق من طريقة تشكيل العجين بالأصابع</p>
+                </div>
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/VLzsp8Hz/Segment-20260215-200942310.png" alt="الهريس" class="culture-item-emoji">
+                    <h4>الهريس</h4>
+                    <p>القمح المهروس مع اللحم، يُقدّم في المناسبات الكبرى وحفلات الأعراس</p>
+                </div>
+                <div class="culture-item-card">
+                    <img src="https://i.postimg.cc/3r4gzGNG/Segment-20260215-201858212.png" alt="القهوة العربية" class="culture-item-emoji">
+                    <h4>القهوة العربية</h4>
+                    <p>مشروب الضيافة الأول في الحوطة، تُحضّر بالهيل والزعفران وتُقدّم مع التمر</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Social Tab -->
+        <div class="culture-tab-content" id="tab-social">
+            <div class="culture-feature">
+                <div class="culture-feature-icon">🏡</div>
+                <h3 class="culture-feature-title">العادات الاجتماعية والتقاليد</h3>
+                <p class="culture-feature-desc">تتميز حوطة بني تميم بعادات اجتماعية راسخة تعكس قيم الكرم والتضامن والانتماء القبلي، تتوارثها الأجيال وتحافظ عليها حتى اليوم.</p>
+            </div>
+            <div class="culture-items-grid">
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🛋️</span>
+                    <h4>المجالس والديوانيات</h4>
+                    <p>نواة الحياة الاجتماعية، تُعقد يومياً لتبادل الأخبار وتلاوة الشعر ومناقشة شؤون القبيلة في أجواء من الألفة</p>
+                </div>
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🤝</span>
+                    <h4>الكرم والضيافة</h4>
+                    <p>صفة متجذّرة في أبناء حوطة بني تميم، تُقدَّم للضيف القهوة العربية والتمر فور وصوله قبل السؤال عن حاله</p>
+                </div>
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🌙</span>
+                    <h4>إحياء المناسبات</h4>
+                    <p>الأعياد والأعراس والمواسم الدينية تُحتفل بها بالعرضة النجدية والولائم الكبرى وتبادل الزيارات العائلية</p>
+                </div>
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🧣</span>
+                    <h4>اللباس التقليدي</h4>
+                    <p>الثوب النجدي الأبيض والشماغ الأحمر للرجال، والعباءة المطرّزة للنساء، يُرتدى في المناسبات احتفاءً بالهوية</p>
+                </div>
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🐪</span>
+                    <h4>الفروسية والإبل</h4>
+                    <p>ارتبط أهل الحوطة تاريخياً بتربية الإبل والخيل، والتي كانت ركيزة أساسية في الحياة والتنقل والحروب</p>
+                </div>
+                <div class="culture-item-card">
+                    <span class="culture-item-emoji-text">🕌</span>
+                    <h4>المساجد التاريخية</h4>
+                    <p>تحتضن المحافظة مساجد أثرية عريقة، أبرزها مسجد قلعة الحلوة (1250هـ) الذي لم تنقطع الصلاة فيه حتى اليوم</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dates Tab -->
+        <div class="culture-tab-content" id="tab-dates">
+            <div class="culture-feature">
+                <div class="culture-feature-icon">🌴</div>
+                <h3 class="culture-feature-title">تمور حوطة بني تميم</h3>
+                <p class="culture-feature-desc">اشتُهرت حوطة بني تميم عبر التاريخ بإنتاج أجود أنواع التمور في المنطقة، بفضل خصوبة تربتها ومياه الأمطار والسيول الموسمية التي تروي نخيلها.</p>
+            </div>
+            <div class="dates-grid">
+                <div class="date-card">
+                    <div class="date-img-wrap">
+                        <img src="https://i.postimg.cc/sXX22BNc/Segment-20260215-003826608.png" alt="تمر الخلاص">
+                    </div>
+                    <div class="date-body">
+                        <h4 class="date-name">الخلاص</h4>
+                        <span class="date-badge">ملك التمور</span>
+                        <p>يتميز بلونه الذهبي البني ومذاقه الحلو المميز وعمره الطويل. يُعدّ من أغلى التمور ويُصدَّر خارج المنطقة</p>
+                    </div>
+                </div>
+                <div class="date-card">
+                    <div class="date-img-wrap">
+                        <img src="https://i.postimg.cc/Zqfdjhkf/Segment-20260215-004611537.png" alt="تمر الخضري">
+                    </div>
+                    <div class="date-body">
+                        <h4 class="date-name">الخضري</h4>
+                        <span class="date-badge">طري وناعم</span>
+                        <p>تمر طري ناعم ذو لون بني داكن، يُحبّه الكبار لطعمه المتوازن بين الحلاوة واللين، ويُؤكل طازجاً أو جافاً</p>
+                    </div>
+                </div>
+                <div class="date-card">
+                    <div class="date-img-wrap">
+                        <img src="https://i.postimg.cc/xCMbQNNC/Segment-20260215-010938194.png" alt="تمر الصفري">
+                    </div>
+                    <div class="date-body">
+                        <h4 class="date-name">الصفري</h4>
+                        <span class="date-badge">أصفر مميز</span>
+                        <p>تمر أصفر اللون ناعم الملمس، يُستخرج منه الدبس، ويُعدّ مصدراً غذائياً أساسياً لأهل المنطقة</p>
+                    </div>
+                </div>
+                <div class="date-card">
+                    <div class="date-img-wrap">
+                        <img src="https://i.postimg.cc/2883cKG5/Segment-20260215-010911290.png" alt="تمر السري">
+                    </div>
+                    <div class="date-body">
+                        <h4 class="date-name">السري</h4>
+                        <span class="date-badge">داكن فاخر</span>
+                        <p>تمر داكن اللون ذو طعم مميز، يُزرع بكميات وفيرة في المحافظة ويُقدَّم للضيوف مع القهوة العربية</p>
+                    </div>
+                </div>
+                <div class="date-card date-card-full">
+                    <div class="date-img-wrap">
+                        <img src="https://i.postimg.cc/Wb66rC3h/Segment-20260215-010621620.png" alt="نبت السيف">
+                    </div>
+                    <div class="date-body">
+                        <h4 class="date-name">نبت السيف</h4>
+                        <span class="date-badge">حصري من الحوطة</span>
+                        <p>صنف نادر خاص بمنطقة حوطة بني تميم، يتميز بحجمه الكبير ومذاقه الفريد، يُعدّ من الأصناف المحلية التي لا تُزرع إلا في هذه المنطقة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact page-section">
+        <div class="section">
+            <h2 class="section-title">تواصل معنا</h2>
+            <p class="contact-subtitle">نسعد بتواصلكم واستفساراتكم في أي وقت</p>
+            <div class="contact-info">
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 1.18 2 2 0 014 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1,1) scale(0.92)"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-item-title">الهاتف</h3>
+                    <p class="contact-item-text"><a href="tel:+966530904852" dir="ltr">+966 53 090 4852</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="22,6 12,13 2,6" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-item-title">البريد الإلكتروني</h3>
+                    <p class="contact-item-text"><a href="mailto:saqr0ww053@gmail.com">saqr0ww053@gmail.com</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#c9a227"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-item-title">واتساب</h3>
+                    <p class="contact-item-text"><a href="https://wa.me/qr/6FC6AS5NN5ECA1" target="_blank">تواصل معنا</a></p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">عن المحافظة</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">شروط الاستخدام</a>
+            </div>
+            <div class="footer-copyright">
+                © 2026 دليل حوطة بني تميم السياحي. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Slider System
+        const sliders = {};
+
+        function initSlider(name) {
+            if (!sliders[name]) {
+                sliders[name] = {
+                    current: 0,
+                    images: document.querySelectorAll(`[data-slider="${name}"]`),
+                    dots: document.querySelectorAll(`[data-slider="${name}"]`).length > 0 ? 
+                          document.querySelectorAll(`[data-slider="${name}"]`)[0].closest('.image-slider').querySelectorAll('.slider-dot') : []
+                };
+            }
+        }
+
+        function showSlide(sliderName, index) {
+            initSlider(sliderName);
+            const slider = sliders[sliderName];
+            
+            slider.images.forEach(img => img.classList.remove('active'));
+            slider.dots.forEach(dot => dot.classList.remove('active'));
+            
+            if (slider.images[index]) {
+                slider.images[index].classList.add('active');
+            }
+            if (slider.dots[index]) {
+                slider.dots[index].classList.add('active');
+            }
+            
+            slider.current = index;
+        }
+
+        function changeSlide(sliderName, direction) {
+            initSlider(sliderName);
+            const slider = sliders[sliderName];
+            let newIndex = slider.current + direction;
+            
+            if (newIndex < 0) newIndex = slider.images.length - 1;
+            if (newIndex >= slider.images.length) newIndex = 0;
+            
+            showSlide(sliderName, newIndex);
+        }
+
+        // Section Navigation
+        function showSection(event, sectionId) {
+            event.preventDefault();
+            
+            // إيقاف الفيديو عند مغادرة قسم الذكريات
+            const vid = document.getElementById('main-video');
+            if (vid) vid.pause();
+
+            // Hide hero permanently after first interaction
+            const heroSection = document.getElementById('home');
+            if (heroSection) {
+                heroSection.style.display = 'none';
+            }
+            
+            document.querySelectorAll('.page-section').forEach(section => {
+                if (section.id !== 'home') {
+                    section.classList.remove('active');
+                }
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+            
+            const navLinks = document.getElementById('nav-links');
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('show');
+            }
+        }
+
+        function startExploring(event) {
+            event.preventDefault();
+            
+            // Hide hero permanently
+            const heroSection = document.getElementById('home');
+            heroSection.style.display = 'none';
+            
+            // Show navbar
+            document.getElementById('main-navbar').classList.add('visible');
+            
+            // Show places section
+            document.getElementById('places').classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#places') {
+                    link.classList.add('active');
+                }
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('show');
+        }
+
+        // History Era Selection
+        function showEra(index) {
+            document.querySelectorAll('.history-details').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            document.getElementById('era-' + index).classList.add('active');
+        }
+
+        function toggleEra(card) {
+            card.classList.toggle('open');
+        }
+
+        // Unified Memory Media Slider
+        let memCurrentSlide = 0;
+        const memTotalSlides = 5;
+
+        function showMemSlide(index) {
+            // إيقاف الفيديو عند مغادرة شريحته
+            if (memCurrentSlide === 0 && index !== 0) {
+                const v = document.getElementById('main-video');
+                if (v) v.pause();
+            }
+            // إخفاء كل الشرائح
+            for (let i = 0; i < memTotalSlides; i++) {
+                const s = document.getElementById('mem-slide-' + i);
+                if (s) s.classList.remove('active');
+            }
+            // إظهار الشريحة المطلوبة
+            const target = document.getElementById('mem-slide-' + index);
+            if (target) target.classList.add('active');
+            // تحديث النقاط
+            document.querySelectorAll('.mem-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+            memCurrentSlide = index;
+        }
+
+        function changeMemSlide(dir) {
+            let next = memCurrentSlide + dir;
+            if (next < 0) next = memTotalSlides - 1;
+            if (next >= memTotalSlides) next = 0;
+            showMemSlide(next);
+        }
+
+        function activateVideo() {
+            const overlay = document.getElementById('video-overlay');
+            const video = document.getElementById('main-video');
+            if (!video) return;
+            if (overlay) overlay.style.display = 'none';
+            video.play().catch(() => {
+                // fallback: show direct link
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    overlay.innerHTML = '<a href="https://files.catbox.moe/qr6ikd.mp4" target="_blank" style="color:#c9a227;font-family:Tajawal,sans-serif;font-size:1.1rem;background:rgba(0,0,0,0.6);padding:1rem 2rem;border-radius:8px;border:1px solid #c9a227;text-decoration:none;">▶ اضغط هنا لمشاهدة الفيديو</a>';
+                }
+            });
+        }
+
+        function loadVideo() { activateVideo(); }
+
+        // Culture Tabs
+        function showCultureTab(tabName) {
+            document.querySelectorAll('.culture-tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.culture-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Initialize sliders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const sliderNames = ['park', 'reserve', 'castle', 'market', 'farm', 'stadium', 'museum'];
+            sliderNames.forEach(name => {
+                initSlider(name);
+                showSlide(name, 0);
+            });
+        });
+
+    </script>
+</body>
+</html>
